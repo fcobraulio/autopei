@@ -6,3 +6,4 @@ __pycache__/
 *.docx
 !docs/*.docx
 dev/saida/
+deploy/backups/
