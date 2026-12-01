@@ -163,16 +163,14 @@ Comandos úteis do uv:
 | Atualizar as versões travadas | `uv lock --upgrade` e depois `uv sync` |
 | Rodar os testes | `uv run pytest` |
 
-### Opção B — Docker
+### Opção B — Docker (produção)
 
 ```bash
-cp .env.example .env
+cp deploy/env.producao.example .env   # e preencha
 docker compose up -d --build
 ```
 
-A imagem usa o `uv` e instala exatamente o que está no `uv.lock`. O PostgreSQL fica no volume `dados_autopei`. Acesse `http://localhost:8501`.
-
-> **Produção:** use HTTPS (Nginx, Caddy ou o proxy do campus) e cadastre no SUAP o endereço público como Redirect URI.
+Sobem três contêineres: o PostgreSQL (volume `dados_autopei`), o AutoPEI e um Nginx como proxy reverso na porta 80, configurado para `autopei.projetos.cn.ifrn.edu.br`. A imagem tem ~0,7 GB, roda sem root e instala exatamente o que está no `uv.lock`. O passo a passo completo (VM, cadastro no SUAP, backup, atualização, HTTPS e Nginx central do campus) está em [`deploy/README.md`](deploy/README.md).
 
 > **Atualizando da versão 1.0:** o modelo de dados mudou (acessos por matrícula e disciplinas por código). Se você tinha um banco de testes da versão anterior, apague e recrie o banco antes de iniciar.
 
@@ -274,6 +272,7 @@ autopei/
 ├── dev/                    # dados fictícios (CSV com logins, turmas, disciplinas, estudantes)
 ├── tests/test_fluxo.py
 ├── docs/                   # manual, fluxo (draw.io, PNG, Mermaid), exemplo de PEI
+├── deploy/                 # produção: Nginx, .env de exemplo, backup e passo a passo
 └── Dockerfile  docker-compose.yml  .env.example
 ```
 
